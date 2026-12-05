@@ -1,9 +1,125 @@
-:root {
+/*:root {
   --bg: #0d1117;
   --text: #e6edf3;
   --accent: #58a6ff;
   --card-bg: #161b22;
+}*/
+
+:root {
+  --bg: #ffffff;
+  --text: #0b0d12;
+  --muted: #5b6275;
+  --accent: #7c5cff;
+  --card-bg: #f3f4f8;
 }
+
+.dark {
+  --bg: #111a2e;   /* etwas dezenter */
+  --text: #e6edf3;
+  --accent: #58a6ff;
+  --muted: #8b93a7;
+  --card-bg: #161b22;
+}
+
+.section {
+  background: var(--bg);
+  color: var(--text);
+
+}
+
+/*neu*/
+h1 {
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+}
+
+.hero {
+  min-height: 85vh;
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--muted);
+  max-width: 40ch;
+  margin-top: 1.5rem;
+}
+
+.section {
+  padding: 7rem 0;
+}
+
+/* neu ende 1 */
+
+
+/* neu 2 */
+.light {
+  --bg: #eceef2;
+  --card-bg: #ffffff;
+}
+
+.dark {
+  --card-bg: #1a2236;
+}
+
+.card {
+  border-radius: 24px;
+  padding: 2rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dark .card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* neu 2 ende */
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.card a {
+  color: var(--accent);
+}
+
 
 * {
   box-sizing: border-box;
@@ -20,8 +136,35 @@ body {
 
 nav {
   display: flex;
-  gap: 1.5rem;
-  padding: 1rem 2rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 nav a {
@@ -33,11 +176,7 @@ nav a:hover {
   color: var(--accent);
 }
 
-section {
-  padding: 4rem 2rem;
-  max-width: 1000px;
-  margin: 0 auto;
-}
+
 
 .project-grid {
   display: grid;
@@ -47,6 +186,12 @@ section {
 
 .card {
   background: var(--card-bg);
-  padding: 1.5rem;
-  border-radius: 12px;
+
+}
+
+footer {
+  background: var(--bg);
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
 }

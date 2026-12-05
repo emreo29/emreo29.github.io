@@ -9,33 +9,55 @@
 <body>
   <header>
     <nav>
-      <a href="#projekte">Projekte</a>
-      <a href="#ueber-mich">Über mich</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
+  <a href="#" class="logo">Emre Öztürk</a>
+  <div class="nav-links">
+    <a href="#projekte">Projekte</a>
+    <a href="#ueber-mich">Über mich</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</nav>
   </header>
 
   <main>
-    <section class="hero">
+  <section class="section hero">
+    <div class="container">
       <h1>Hi, ich bin Emre</h1>
       <p>Wirtschaftsinformatik-Absolvent, Leidenschaft für Webentwicklung und Spiele.</p>
-    </section>
+      <a href="#projekte" class="btn">Projekte ansehen</a>
+    </div>
+  </section>
 
-    <section id="projekte">
+  <section class="section dark" id="projekte">
+    <div class="container">
       <h2>Projekte</h2>
       <div class="project-grid">
-        <article class="card">
-          <h3>Entscheidungsrad</h3>
-          <p>Ein Glücksrad in JavaScript.</p>
-          <a href="https://github.com/emreo29/entscheidungs-rad">Zum Code</a>
-        </article>
-      </div>
-    </section>
-  </main>
+  <article class="card">
+    <h3>Entscheidungsrad</h3>
+    <p>Ein Glücksrad in JavaScript.</p>
+    <a href="https://github.com/emreo29/entscheidungs-rad">Zum Code</a>
+  </article>
+</div>
+    </div>
+  </section>
 
-  <footer>
-    <p>&copy; 2026 Emre Öztürk</p>
-  </footer>
+  <section class="section" id="ueber-mich">
+    <div class="container">
+      <h2>Über mich</h2>
+      <p>Hier kommt dein Text.</p>
+    </div>
+  </section>
+
+  <section class="section dark" id="kontakt">
+    <div class="container">
+      <h2>Kontakt</h2>
+      <p>Hier kommt später dein Formular.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="dark">
+  <p>&copy; 2026 Emre Öztürk</p>
+</footer>
 
   <script src="js/main.js"></script>
 </body>
