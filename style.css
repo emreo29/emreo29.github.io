@@ -1,10 +1,4 @@
-/*:root {
-  --bg: #0d1117;
-  --text: #e6edf3;
-  --accent: #58a6ff;
-  --card-bg: #161b22;
-}*/
-
+/* 1. Variablen (:root, .dark, .light) */
 :root {
   --bg: #ffffff;
   --text: #0b0d12;
@@ -14,17 +8,18 @@
 }
 
 .dark {
-  --bg: #111a2e;   /* etwas dezenter */
+  --bg: #111a2e;
   --text: #e6edf3;
   --accent: #58a6ff;
   --muted: #8b93a7;
-  --card-bg: #161b22;
+  --card-bg: #1a2236;
+  /* --bg: #0b0d12;   /* etwas dezenter */
 }
 
 .section {
   background: var(--bg);
   color: var(--text);
-
+  padding: 7rem 0;
 }
 
 /*neu*/
@@ -42,19 +37,11 @@ h2 {
   margin-bottom: 3rem;
 }
 
-.hero {
-  min-height: 85vh;
-}
-
 .hero p {
   font-size: clamp(1.1rem, 2vw, 1.5rem);
   color: var(--muted);
   max-width: 40ch;
   margin-top: 1.5rem;
-}
-
-.section {
-  padding: 7rem 0;
 }
 
 /* neu ende 1 */
@@ -66,9 +53,6 @@ h2 {
   --card-bg: #ffffff;
 }
 
-.dark {
-  --card-bg: #1a2236;
-}
 
 .card {
   border-radius: 24px;
@@ -111,13 +95,17 @@ h2 {
 }
 
 .hero {
-  min-height: 70vh;
+  min-height: 85vh;
   display: flex;
   align-items: center;
 }
 
 .card a {
   color: var(--accent);
+
+  display: inline-block;
+  margin-top: 1.5rem;
+  margin-right: 1rem;
 }
 
 
@@ -177,7 +165,6 @@ nav a:hover {
 }
 
 
-
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -193,5 +180,20 @@ footer {
   background: var(--bg);
   text-align: center;
   padding: 2rem;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tags span {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--muted);
   color: var(--muted);
 }
