@@ -7,84 +7,136 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header>
     <nav>
-  <a href="#" class="logo">Emre Öztürk</a>
-  <div class="nav-links">
-    <a href="#projekte">Projekte</a>
-    <a href="#ueber-mich">Über mich</a>
-    <a href="#kontakt">Kontakt</a>
-  </div>
-</nav>
+      <a href="#" class="logo">Emre Öztürk</a>
+      <div class="nav-links">
+        <a href="#projekte">Projekte</a>
+        <a href="#ueber-mich">Über mich</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
   </header>
 
   <main>
-  <section class="section hero">
-    <div class="container">
-      <h1>Hi, ich bin Emre</h1>
-      <p>Wirtschaftsinformatik-Absolvent, Leidenschaft für Webentwicklung und Spiele.</p>
-      <a href="#projekte" class="btn">Projekte ansehen</a>
-    </div>
-  </section>
 
-  <section class="section dark" id="projekte">
-    <div class="container">
-      <h2>Projekte</h2>
-      <div class="project-grid">
-  <article class="card">
-    <h3>Entscheidungsrad</h3>
-    <p>Ein Glücksrad in JavaScript.</p>
-    <div class="tags">
-    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+    <!-- Hero: erster Eindruck, heller Hintergrund -->
+    <section class="section hero">
+      <div class="container">
+        <h1>Hi, ich bin Emre</h1>
+        <p>Wirtschaftsinformatik-Absolvent, Leidenschaft für Webentwicklung und Spiele.</p>
+        <a href="#projekte" class="btn">Projekte ansehen</a>
+      </div>
+    </section>
+
+    <!-- Projekte: dunkler Abschnitt -->
+    <section class="section dark" id="projekte">
+      <div class="container">
+        <h2>Projekte</h2>
+
+        <div class="project-grid">
+
+          <article class="card">
+            <h3>Entscheidungsrad</h3>
+            <p>Ein Glücksrad in JavaScript.</p>
+            <div class="tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+            <a href="https://emreo29.github.io/entscheidungs-rad" target="_blank">Live ansehen</a>
+            <a href="https://github.com/emreo29/entscheidungs-rad" target="_blank">Zum Code</a>
+          </article>
+
+          <article class="card">
+            <h3>Web-Game</h3>
+            <p>Noch in Arbeit. Verschiedenste kleine Mini-Spiele in JavaScript.</p>
+            <div class="tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+            <a href="https://emreo29.github.io/web-game" target="_blank">Live ansehen</a>
+            <a href="https://github.com/emreo29/web-game" target="_blank">Zum Code</a>
+          </article>
+
+          <article class="card">
+            <h3>Uni-Webseite FC Champions</h3>
+            <p>Meine allererste Webseite, entstanden noch vor dem KI-Trend (2022).</p>
+            <div class="tags">
+              <span>HTML</span><span>CSS</span>
+            </div>
+            <a href="https://emreo29.github.io/uni-webseite-fc_champions-2022" target="_blank">Live ansehen</a>
+            <a href="https://github.com/emreo29/uni-webseite-fc_champions-2022" target="_blank">Zum Code</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Über mich: heller Abschnitt -->
+    <section class="section" id="ueber-mich">
+      <div class="container">
+        <h2>Über mich</h2>
+        <p>
+          Nachdem ich mein Abitur absolviert hatte, studierte ich Wirtschaftsinformatik.
+          Dort lernte ich erste Erkenntnisse über Webentwicklung und Programmierung.
+          Schnell habe ich gemerkt, dass es das ist, was ich gerne tue und was mich interessiert.
+          Trotz KI-Boom habe ich mich auf Webentwicklung spezialisiert.
+          Ich baue Schritt für Schritt mein Portfolio mit verschiedensten Ideen auf.
+          Dabei möchte ich nicht lieblos alles der KI überlassen, sondern alles verstehen, was ich tue, und selbst mitgestalten.
+          KI wird als Tool genutzt, um meine Kreativität zu unterstützen.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kontakt: dunkler Abschnitt -->
+    <section class="section dark" id="kontakt">
+      <div class="container">
+        <h2>Kontakt</h2>
+
+         <form class="contact-form" action="https://formspree.io/f/DEINE_ID" method="POST">
+
+  <div class="field">
+    <label for="vorname">Vorname</label>
+    <input type="text" id="vorname" name="vorname" autocomplete="given-name" required>
   </div>
-    <a href="https://github.com/emreo29/entscheidungs-rad">Zum Code</a>
-  </article>
 
-  <article class="card">
-  <h3>Web-Game</h3>
-  <p>Noch in Arbeit. Verschiedenste kleine Mini-Spiele in JavaScript.</p>
-  <div class="tags">
-    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+  <div class="field">
+    <label for="nachname">Name</label>
+    <input type="text" id="nachname" name="nachname" autocomplete="family-name" required>
   </div>
-  <a href="https://emreo29.github.io/web-game">Live ansehen</a>
-  <a href="https://github.com/emreo29/web-game">Zum Code</a>
-</article>
 
-<article class="card">
-  <h3>Uni-Webseite FC Champions</h3>
-  <p>Meine allererste Webseite, entstanden noch vor dem KI-Trend (2022).</p>
-  <div class="tags">
-    <span>HTML</span><span>CSS</span>
+  <div class="field">
+    <label for="email">E-Mail</label>
+    <input type="email" id="email" name="email" autocomplete="email" required>
   </div>
-  <a href="https://github.com/emreo29/uni-webseite-fc_champions-2022">Zum Code</a>
-</article>
 
-</div>
-    </div>
-  </section>
+  <div class="field">
+    <label for="nachricht">Nachricht</label>
+    <textarea id="nachricht" name="message" rows="5" required></textarea>
+  </div>
 
-  <section class="section" id="ueber-mich">
-    <div class="container">
-      <h2>Über mich</h2>
-      <p>Nach dem ich mein Abitur absolviert hatte, studierte ich Wirtschaftsinformatik. 
-        Da lernte ich erste Erkentnisse über Webentwicklung und Programmierung. Schnell hab ich gemerkt das ist es was ich gerne tue und mich interessiert. 
-      Trotz KI-Boom habe ich mich auf Webentwicklung spezialisiert. Ich baue schritt für schritt mein Portfolio auf mit verschiedensten Ideen.
-    Dabei möchte ich nicht lieblos alles der KI überlassen, sondern möchte alles verstehen was ich da tu und selber mitgestalten. KI wird als Tool genutzt, um meine Kreativität zu unterstützen.</p>
-    </div>
-  </section>
+  <!-- Spam-Falle: für Menschen unsichtbar, Bots füllen es aus -->
+  <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-  <section class="section dark" id="kontakt">
-    <div class="container">
-      <h2>Kontakt</h2>
-      <p>Formular folgt...</p>
-    </div>
-  </section>
-</main>
+  <label class="consent">
+    <input type="checkbox" required>
+    <span>Ich habe die <a href="#">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden.</span>
+  </label>
 
-<footer class="dark">
-  <p>&copy; 2026 Emre Öztürk</p>
-</footer>
+  <p>Seite noch nicht funktionsfähig, daher können keine Nachrichten gesendet werden. Impressum und Datenschutzerklärung folgen.</p>
 
-  <script src="js/main.js"></script>
+  <button type="submit" class="btn">Nachricht senden</button>
+</form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="dark">
+    <p>&copy; 2026 Emre Öztürk</p>
+  </footer>
+
+  <!-- Die Zeile für js/main.js kommt wieder rein, sobald die Datei existiert -->
+
 </body>
 </html>

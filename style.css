@@ -1,28 +1,87 @@
-/* 1. Variablen (:root, .dark, .light) */
+/* ==========================================================
+   Aufbau der Datei:
+   1. Variablen (Farben)
+   2. Reset und Basis
+   3. Typografie (Überschriften)
+   4. Layout (Abschnitte, Container, Hero)
+   5. Navigation
+   6. Button
+   7. Projektkarten (Grid, Karte, Tags)
+   8. Footer
+
+   Merkregel: Bei zwei Regeln mit gleichem Selektor und gleicher
+   Eigenschaft gewinnt die SPÄTERE. Darum steht jeder Selektor
+   nur noch EINMAL in dieser Datei.
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. VARIABLEN
+   Die Farben stehen nur hier. Jedes Element holt sich seine
+   Farbe per var(--name). Die Klassen .dark und .light
+   überschreiben dieselben Variablen, und alles innerhalb
+   dieses Abschnitts ändert automatisch seine Farben.
+   ---------------------------------------------------------- */
+
+/* Standard = hell */
 :root {
-  --bg: #ffffff;
-  --text: #0b0d12;
-  --muted: #5b6275;
-  --accent: #7c5cff;
-  --card-bg: #f3f4f8;
+  --bg: #ffffff;        /* Hintergrund */
+  --text: #0b0d12;      /* Haupttext */
+  --muted: #5b6275;     /* Nebentext (grau) */
+  --accent: #7c5cff;    /* Akzentfarbe (Links usw.) */
+  --card-bg: #f3f4f8;   /* Hintergrund der Karten */
 }
 
+/* Dunkler Abschnitt: class="dark" im HTML */
 .dark {
   --bg: #111a2e;
   --text: #e6edf3;
-  --accent: #58a6ff;
   --muted: #8b93a7;
+  --accent: #58a6ff;
   --card-bg: #1a2236;
-  /* --bg: #0b0d12;   /* etwas dezenter */
 }
 
-.section {
+/* Hellgrauer Abschnitt: class="light" im HTML.
+   Hier werden nur zwei Variablen überschrieben, die anderen
+   (Text, Akzent ...) kommen weiter von :root. */
+.light {
+  --bg: #eceef2;
+  --card-bg: #ffffff;
+}
+
+
+/* ----------------------------------------------------------
+   2. RESET UND BASIS
+   Browser haben eigene Standard-Abstände. Der Reset setzt alles
+   auf null, damit du Abstände selbst bestimmst.
+   ---------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;  /* Padding zählt in die Breite hinein */
+  margin: 0;
+  padding: 0;
+}
+
+/* Nav-Links scrollen sanft zum Abschnitt statt zu springen */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
-  padding: 7rem 0;
+  line-height: 1.6;        /*Zeilenabstand*/
 }
 
-/*neu*/
+
+/* ----------------------------------------------------------
+   3. TYPOGRAFIE
+   clamp(min, flexibel, max): Die Schrift wächst mit der
+   Fensterbreite, bleibt aber zwischen Minimum und Maximum.
+   Negatives letter-spacing rückt große Buchstaben enger
+   zusammen und wirkt dadurch hochwertiger.
+   ---------------------------------------------------------- */
+
 h1 {
   font-size: clamp(2.8rem, 9vw, 6.5rem);
   font-weight: 600;
@@ -34,32 +93,124 @@ h2 {
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin-bottom: 3rem;
+  margin-bottom: 3rem;     /* Abstand unter der Überschrift */
+}
+
+
+/* ----------------------------------------------------------
+   4. LAYOUT
+   Prinzip: Das <section> geht über die volle Breite (für den
+   Hintergrund). Der .container darin begrenzt die Inhaltsbreite.
+   Hätte die Section selbst max-width, gäbe es Streifen am Rand.
+   ---------------------------------------------------------- */
+
+.section {
+  background: var(--bg);   /* holt sich die Farbe von .dark/.light/:root */
+  color: var(--text);
+  padding: 7rem 0;         /* viel Luft oben und unten */
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;          /* "auto" links und rechts = zentrieren */
+  padding: 0 2rem;         /* Abstand zum Rand auf kleinen Bildschirmen */
+}
+
+/* Der erste Abschnitt. Gilt zusätzlich zu .section. */
+.hero {
+  min-height: 85vh;        /* 85 % der Fensterhöhe (vh = viewport height) */
+  display: flex;
+  align-items: center;     /* Inhalt vertikal mittig */
 }
 
 .hero p {
   font-size: clamp(1.1rem, 2vw, 1.5rem);
   color: var(--muted);
-  max-width: 40ch;
+  max-width: 40ch;         /* ch = Zeichenbreite: max. ca. 40 Zeichen pro Zeile */
   margin-top: 1.5rem;
 }
 
-/* neu ende 1 */
 
+/* ----------------------------------------------------------
+   5. NAVIGATION
+   Flexbox: Name (links) und Links (rechts) werden durch
+   space-between an die Ränder geschoben.
+   ---------------------------------------------------------- */
 
-/* neu 2 */
-.light {
-  --bg: #eceef2;
-  --card-bg: #ffffff;
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+}
+
+.nav-links {
+  display: flex;           /* Links nebeneinander */
+  gap: 2rem;               /* Abstand zwischen den Links */
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;   /* keine Unterstreichung */
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
 }
 
 
+/* ----------------------------------------------------------
+   6. BUTTON
+   Hintergrund und Schrift sind vertauscht: Auf hellem Grund ist
+   der Button dunkel, auf dunklem Grund hell.
+   ---------------------------------------------------------- */
+
+.btn {
+  display: inline-block;   /* damit margin und padding wirken */
+  margin-top: 2rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;    /* extrem hoher Wert = Pillenform */
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);  /* hebt sich leicht an */
+}
+
+
+/* ----------------------------------------------------------
+   7. PROJEKTKARTEN:
+
+/* Das Grid verteilt die Karten automatisch:
+   repeat(auto-fit, minmax(250px, 1fr)) heißt: so viele Spalten,
+   wie mit mindestens 250px Breite hineinpassen, und alle teilen
+   sich den Platz gleich auf (1fr). Auf dem Handy wird es
+   automatisch eine Spalte, ohne Media Query. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
 .card {
-  border-radius: 24px;
+  background: var(--card-bg);
   padding: 2rem;
+  border-radius: 24px;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
+/* Nur auf dunklem Grund: feiner Rand, damit sich die Karte abhebt.
+   ".dark .card" = eine Karte, die INNERHALB von .dark liegt. */
 .dark .card {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -78,114 +229,20 @@ h2 {
   color: var(--muted);
 }
 
+/* Links in der Karte ("Live ansehen", "Zum Code") */
 .card a {
   display: inline-block;
   margin-top: 1.5rem;
+  margin-right: 1rem;      /* Abstand zum nächsten Link */
+  color: var(--accent);
   font-weight: 600;
   text-decoration: none;
 }
 
-/* neu 2 ende */
-
-.container {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.hero {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-}
-
-.card a {
-  color: var(--accent);
-
-  display: inline-block;
-  margin-top: 1.5rem;
-  margin-right: 1rem;
-}
-
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem 3rem;
-}
-
-.nav-links {
-  display: flex;
-  gap: 2rem;
-}
-
-.logo {
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: 0.9rem 1.8rem;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  text-decoration: none;
-  font-weight: 600;
-  transition: transform 0.2s;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-nav a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: var(--accent);
-}
-
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-
-.card {
-  background: var(--card-bg);
-
-}
-
-footer {
-  background: var(--bg);
-  text-align: center;
-  padding: 2rem;
-  color: var(--muted);
-}
-
+/* Technologie-Tags (HTML, CSS, JavaScript) */
 .tags {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap;         /* bricht in die nächste Zeile um, wenn es eng wird */
   gap: 0.5rem;
   margin-top: 1rem;
 }
@@ -196,4 +253,82 @@ footer {
   border-radius: 999px;
   border: 1px solid var(--muted);
   color: var(--muted);
+}
+
+
+/* ----------------------------------------------------------
+   8. FOOTER
+   Der Footer hat class="dark" im HTML. Das setzt nur die
+   Variablen. Den Hintergrund färbt erst background: var(--bg).
+   ---------------------------------------------------------- */
+footer {
+  background: var(--bg);
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ----------------------
+Formular
+------------------------- */
+.contact-form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 600px;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.consent {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.consent a {
+  color: var(--accent);
+}
+
+/* Spam-Falle aus dem Sichtfeld schieben */
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Ein <button> hat Browser-Standards, die ein <a> nicht hat */
+button.btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  justify-self: start;
 }
